@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/                                                                                                                                                                           
+*.pyc                                                                                                                                                                                  
+.DS_Store                                                                                                                                                                              
+*.pem
+*.key
+credentials.json
+docs/
+agent_evals.egg-info/

@@ -1,0 +1,13 @@
+[project]
+name = "agent-evals"
+version = "0.1.0"
+description = ""
+requires-python = ">=3.11"
+dependencies = [
+    "deepagents",
+    "langsmith",
+    "python-dotenv",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
