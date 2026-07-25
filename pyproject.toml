@@ -7,6 +7,8 @@ dependencies = [
     "deepagents",
     "langsmith",
     "python-dotenv",
+    "streamlit",
+    "langchain-openai"
 ]
 
 [tool.setuptools.packages.find]

@@ -6,6 +6,8 @@ from dotenv import load_dotenv
 from langchain_core.tools import tool
 from pydantic import BaseModel
 from deepagents import create_deep_agent
+import os
+from langchain.chat_models import init_chat_model
 
 from utils.prompts import supervisor_sp, research_agent_sp, operations_agent_sp
 
@@ -100,9 +102,14 @@ operations_agent = {
 # ============================================================================
 # Instantiate Deep Agent
 # ============================================================================
-
+model = init_chat_model(
+    model="gpt-4.1-mini",
+    model_provider="openai",
+    base_url="https://gateway.smith.langchain.com/openai",
+    api_key=os.environ["LANGSMITH_API_KEY_GATEWAY"],
+)
 agent = create_deep_agent(
-    model="anthropic:claude-sonnet-4-6",
+    model=model,
     subagents=[research_agent, operations_agent],
     system_prompt=supervisor_sp,
     response_format=AgentResponse,
